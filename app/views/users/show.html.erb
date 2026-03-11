@@ -1,0 +1,14 @@
+<% content_for :title, "Your Events" %>
+
+<% if @user == current_user %>
+  <%= link_to "Edit Profile Info", edit_user_registration_path %>
+<% end %>
+
+
+<h1>Created Events</h1>
+
+<div>
+  <% @created_events.each do |event| %>
+    <%= render "events/event", event: event %>
+  <% end %>
+</div>
