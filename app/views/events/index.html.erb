@@ -2,6 +2,15 @@
 
 <h1>All Events</h1>
 
+<h2>Upcoming</h2>
 <div>
-  <%= render @events %>
+  <%= render @events.upcoming %>
+</div>
+
+<br>
+<div>---------------------------------------------------------------------------</div>
+
+<h2>Past</h2>
+<div>
+  <%= render @events.past %>
 </div>
