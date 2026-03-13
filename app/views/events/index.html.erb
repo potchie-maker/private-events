@@ -3,8 +3,5 @@
 <h1>All Events</h1>
 
 <div>
-<% @events.each do |event| %>
-  <%= render event %>
-  <%= link_to "See More Info", event %>
-<% end %>
+  <%= render @events %>
 </div>
