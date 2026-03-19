@@ -7,4 +7,9 @@ class User < ApplicationRecord
   has_many :created_events, class_name: "Event", foreign_key: "creator_id", dependent: :destroy
   has_many :attendances, foreign_key: "attendee_id", dependent: :destroy
   has_many :attended_events, through: :attendances, source: :event
+
+  has_many :sent_invites, class_name: "Invite", foreign_key: "invitor_id"
+  has_many :recieved_invites, class_name: "Invite", foreign_key: "invitee_id"
+  has_many :sent_events, through: :sent_invites, source: :event
+  has_many :recieved_events, through: :recieved_invites, source: :event
 end
