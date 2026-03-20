@@ -1,0 +1,27 @@
+<% content_for :title, "Send Invite" %>
+
+<h1>Send Invite</h1>
+
+<h2>Event: <%= @event.title %></h2>
+
+<%= form_with(model: @invite) do |f| %>
+  <% if @invite.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(@invite.errors.count, "error") %> prohibited this car from being saved:</h2>
+
+      <ul>
+        <% @invite.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= f.hidden_field :event_id, value: @event.id %>
+  <%= f.hidden_field :invitor_id, value: current_user.id %>
+  <div>
+    <%= f.label :invitee %>
+    <%= f.collection_select :invitee_id, User.order(:email), :id, :email %>
+  </div>
+  <%= f.submit %>
+<% end %>

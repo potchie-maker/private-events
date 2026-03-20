@@ -1,6 +1,7 @@
 <%= render @event %>
 <h4><%= link_to "Creator", user_path(@event.creator) %></h4>
 <%= button_to "Attend This Event", @event.attendances.build, method: :post, params: { event_id: @event.id } %>
+<%= link_to "Invite User to Event", new_invite_path(event: @event)  %>
 
 <h2>Attendees</h2>
 <ul>
