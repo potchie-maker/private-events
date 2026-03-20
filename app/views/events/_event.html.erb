@@ -10,5 +10,7 @@
     <strong>Location:</strong>
     <%= event.location %>
   </div>
-  <%= link_to "See More Info", event %>
+  <% if (params[:controller] == "events" && params[:action] == "index") || (params[:controller] == "users" && params[:action] == "show") %>
+    <%= link_to "See More Info", event %>
+  <% end %>
 </div>

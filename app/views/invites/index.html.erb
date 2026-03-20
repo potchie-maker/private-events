@@ -1,0 +1,11 @@
+<% content_for :title, "Invites" %>
+
+<h1>Invites</h1>
+
+<div>
+  <% unless @invites.empty? %>
+    <%= render @invites %>
+  <% else %>
+    <h2>You don't currently have any invites.</h2>
+  <% end %>
+</div>

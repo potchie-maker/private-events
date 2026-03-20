@@ -1,0 +1,5 @@
+<div>
+  <%= link_to invite.event.title, event_path(invite.event) %>
+  <%= button_to "Accept", invite, action: :update, params: { decision: "accept" }, form: {style: 'display:inline-block;'} %>
+  <%= button_to "Decline", invite, action: :update, params: { decision: "decline" }, form: {style: 'display:inline-block;'} %>
+</div>
