@@ -6,4 +6,15 @@ class Invite < ApplicationRecord
   validates :event, presence:true
   validates :invitor, presence:true
   validates :invitee, presence:true
+
+  def accept!
+    transaction do
+      Attendance.create!(event: event, attendee: invitee)
+      destroy!
+    end
+  end
+
+  def decline!
+    destroy!
+  end
 end

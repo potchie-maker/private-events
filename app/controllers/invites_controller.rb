@@ -30,13 +30,13 @@ class InvitesController < ApplicationController
 
   def update
     @invite = Invite.find(params.expect(:id))
+    @event = @invite.event
     if params.expect(:decision) == "accept"
-      Attendance.create(event_id: @invite.event.id, attendee_id: @invite.invitee.id)
-      redirect_to @invite.event, notice: "You've accepted the invite to this event!"
-      @invite.destroy
+      @invite.accept!
+      redirect_to @event, notice: "You've accepted the invite to this event!"
     elsif params.expect(:decision) == "decline"
+      @invite.decline!
       redirect_to invites_path, notice: "You've declined that invite"
-      @invite.destroy
     end
   end
 
