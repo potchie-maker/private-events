@@ -13,4 +13,6 @@ class Event < ApplicationRecord
 
   scope :upcoming, -> { where("event_date > ?", DateTime.now) }
   scope :past, -> { where("event_date < ?", DateTime.now) }
+
+  enum :access, { public_access: 0, private_access: 1 }
 end

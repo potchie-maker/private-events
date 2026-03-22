@@ -10,6 +10,6 @@ class User < ApplicationRecord
 
   has_many :sent_invites, class_name: "Invite", foreign_key: "invitor_id"
   has_many :recieved_invites, class_name: "Invite", foreign_key: "invitee_id"
-  has_many :sent_events, through: :sent_invites, source: :event
-  has_many :recieved_events, through: :recieved_invites, source: :event
+  has_many :sent_events, through: :sent_invites, source: :event, dependent: :destroy
+  has_many :recieved_events, through: :recieved_invites, source: :event, dependent: :destroy
 end

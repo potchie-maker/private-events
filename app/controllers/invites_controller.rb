@@ -7,7 +7,7 @@ class InvitesController < ApplicationController
 
   def new
     @invite = Invite.new
-    @event = Event.find(params.expect(:event))
+    @event = Event.find(params.expect(:event_id))
   end
 
   def create

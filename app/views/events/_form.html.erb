@@ -23,5 +23,9 @@
     <%= f.label :location %>
     <%= f.text_field :location %>
   </div>
+  <div>
+    <%= f.label :access %>
+    <%= f.select :access, options_for_select(Event.accesses.map { |k, v| [k.capitalize.delete_suffix!("_access"), k] }, @event.access) %>
+  </div>
   <%= f.submit %>
 <% end %>
