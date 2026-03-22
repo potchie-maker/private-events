@@ -1,5 +1,6 @@
 class AttendancesController < ApplicationController
-  before_action :authenticate_user!, only: [ :create, :destroy]
+  before_action :authenticate_user!, only: [ :create, :destroy ]
+  before_action :set_attendance, only: [ :destroy ]
 
   def create
     @event = Event.find(attendance_params)
@@ -17,9 +18,16 @@ class AttendancesController < ApplicationController
   end
 
   def destroy
+    @event = @attendance.event
+    @attendance.destroy!
+    redirect_to event_path(@event)
   end
 
   private
+
+  def set_attendance
+    @attendance = Attendance.find(params.expect(:id))
+  end
 
   def attendance_params
     params.expect(:event_id)
